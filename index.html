@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niños Cristianos - by Mitchael Arpoulet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --gold: #F5A623; --sky: #4A90D9; --green: #5BAD6F;
+  --purple: #8B5CF6; --red: #E85D5D; --cream: #FFF8E7; --dark: #2D2A22;
+}
+body { background: var(--cream); font-family: 'Nunito', sans-serif; max-width: 480px; margin: 0 auto; min-height: 100vh; }
+#app { min-height: 100vh; background: linear-gradient(160deg, #FFF8E7 0%, #E8F4FF 100%); }
+
+.header {
+  background: linear-gradient(135deg, #4A90D9 0%, #7B5EA7 100%);
+  padding: 20px 20px 16px; text-align: center; position: relative; overflow: hidden;
+}
+.header::before {
+  content: ''; position: absolute; top: -30px; left: -30px; right: -30px; bottom: -30px;
+  background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 60%),
+              radial-gradient(circle at 80% 50%, rgba(255,255,255,0.08) 0%, transparent 60%);
+}
+.header-title { font-family: 'Fredoka One', cursive; font-size: 28px; color: #fff; letter-spacing: 1px; text-shadow: 2px 3px 0px rgba(0,0,0,0.2); position: relative; }
+.header-subtitle { font-size: 13px; color: rgba(255,255,255,0.85); margin-top: 4px; font-weight: 600; letter-spacing: 0.5px; position: relative; }
+.stars-row { display: flex; justify-content: center; gap: 8px; margin-top: 8px; position: relative; }
+.star { font-size: 16px; animation: twinkle 2s infinite; }
+.star:nth-child(2) { animation-delay: 0.4s; }
+.star:nth-child(3) { animation-delay: 0.8s; }
+@keyframes twinkle { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+
+.nav { display: flex; background: #fff; border-bottom: 3px solid #F0E8D0; overflow-x: auto; scrollbar-width: none; position: sticky; top: 0; z-index: 100; }
+.nav::-webkit-scrollbar { display: none; }
+.nav-btn { flex: 1; min-width: 72px; padding: 10px 8px 8px; border: none; background: transparent; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; transition: background 0.2s; border-bottom: 3px solid transparent; margin-bottom: -3px; }
+.nav-btn.active { background: #FFF8E7; border-bottom-color: var(--gold); }
+.nav-btn:hover { background: #FFF3DC; }
+.nav-icon { font-size: 22px; }
+.nav-label { font-size: 10px; font-weight: 700; color: #6B6252; }
+.nav-btn.active .nav-label { color: var(--gold); }
+
+.screen { display: none; padding: 16px; }
+.screen.active { display: block; }
+.section-title { font-family: 'Fredoka One', cursive; font-size: 20px; color: var(--dark); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+
+/* HOME */
+.welcome-card { background: linear-gradient(135deg, #4A90D9, #7B5EA7); border-radius: 20px; padding: 20px; color: white; text-align: center; margin-bottom: 16px; position: relative; overflow: hidden; }
+.welcome-card::after { content: '✝'; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 64px; opacity: 0.15; }
+.welcome-card h2 { font-family: 'Fredoka One', cursive; font-size: 22px; margin-bottom: 8px; }
+.welcome-card p { font-size: 13px; opacity: 0.9; line-height: 1.6; }
+.value-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.value-card { border-radius: 16px; padding: 16px 12px; text-align: center; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; border: 2px solid transparent; }
+.value-card:hover { transform: scale(1.03); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+.value-card .emoji { font-size: 30px; margin-bottom: 6px; display: block; }
+.value-card .label { font-weight: 800; font-size: 14px; }
+.value-card .desc { font-size: 11px; opacity: 0.8; margin-top: 3px; }
+.vc-amor { background: #FFE8E8; border-color: #FFBABA; color: #C0392B; }
+.vc-fe { background: #FFF3E0; border-color: #FFD08A; color: #B7770D; }
+.vc-paz { background: #E8F5E9; border-color: #A8D8A8; color: #2E7D32; }
+.vc-bondad { background: #EDE7F6; border-color: #C5B3E6; color: #6A1B9A; }
+.streak-bar { display: flex; align-items: center; gap: 8px; background: white; border-radius: 14px; padding: 12px 16px; margin-bottom: 14px; border: 2px solid #F0E8D0; }
+.streak-emoji { font-size: 22px; }
+.streak-text { font-size: 13px; font-weight: 700; color: var(--dark); }
+.streak-count { font-family: 'Fredoka One', cursive; font-size: 22px; color: var(--gold); margin-left: auto; }
+
+/* STORIES */
+.story-card { background: white; border-radius: 18px; padding: 16px; margin-bottom: 12px; display: flex; gap: 14px; align-items: center; cursor: pointer; border: 2px solid #F0E8D0; transition: all 0.2s; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.story-card:hover { border-color: var(--sky); transform: translateX(4px); }
+.story-emoji { font-size: 44px; flex-shrink: 0; }
+.story-info h3 { font-family: 'Fredoka One', cursive; font-size: 16px; color: var(--dark); margin-bottom: 4px; }
+.story-info p { font-size: 12px; color: #888; line-height: 1.4; }
+.story-badge { display: inline-block; background: #E8F4FF; color: var(--sky); font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-top: 5px; }
+.story-detail { display: none; }
+.story-detail.visible { display: block; }
+.story-list.hidden { display: none; }
+.story-detail-header { background: linear-gradient(135deg, var(--sky), var(--purple)); border-radius: 18px; padding: 22px; color: white; text-align: center; margin-bottom: 14px; }
+.story-detail-header .big-emoji { font-size: 60px; display: block; margin-bottom: 8px; }
+.story-detail-header h2 { font-family: 'Fredoka One', cursive; font-size: 24px; }
+.story-text { background: white; border-radius: 16px; padding: 18px; font-size: 14px; line-height: 1.9; color: #444; margin-bottom: 12px; border: 2px solid #F0E8D0; }
+.story-moral { background: linear-gradient(135deg, #FFF3E0, #FFF8DC); border-radius: 16px; padding: 16px; border-left: 5px solid var(--gold); margin-bottom: 16px; }
+.story-moral .moral-title { font-weight: 800; color: var(--gold); font-size: 13px; margin-bottom: 6px; }
+.story-moral p { font-size: 13px; color: #6B5B00; line-height: 1.7; }
+.back-btn { background: #F0E8D0; border: none; border-radius: 12px; padding: 10px 20px; font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; color: #6B6252; margin-bottom: 14px; display: flex; align-items: center; gap: 6px; transition: background 0.2s; }
+.back-btn:hover { background: #E8D8B0; }
+
+/* QUIZ */
+.quiz-progress { background: #E8E8E8; border-radius: 100px; height: 10px; margin-bottom: 16px; overflow: hidden; }
+.quiz-progress-bar { height: 100%; background: linear-gradient(90deg, var(--sky), var(--purple)); border-radius: 100px; transition: width 0.4s ease; }
+.quiz-question-card { background: white; border-radius: 20px; padding: 22px; border: 2px solid #F0E8D0; margin-bottom: 14px; text-align: center; }
+.quiz-emoji { font-size: 52px; display: block; margin-bottom: 12px; }
+.quiz-question { font-family: 'Fredoka One', cursive; font-size: 18px; color: var(--dark); line-height: 1.4; }
+.quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.quiz-option { background: white; border: 2.5px solid #E0D8C8; border-radius: 14px; padding: 13px 10px; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--dark); transition: all 0.2s; font-family: 'Nunito', sans-serif; }
+.quiz-option:hover { border-color: var(--sky); background: #E8F4FF; }
+.quiz-option.correct { background: #E8F5E9; border-color: var(--green); color: #2E7D32; }
+.quiz-option.wrong { background: #FFEBEE; border-color: var(--red); color: #C62828; }
+.quiz-result { text-align: center; background: white; border-radius: 20px; padding: 30px 20px; border: 2px solid #F0E8D0; display: none; }
+.quiz-result.visible { display: block; }
+.quiz-result .result-emoji { font-size: 68px; display: block; margin-bottom: 12px; }
+.quiz-result h2 { font-family: 'Fredoka One', cursive; font-size: 26px; color: var(--dark); margin-bottom: 8px; }
+.quiz-result p { font-size: 14px; color: #888; margin-bottom: 18px; }
+.score-badge { display: inline-block; background: linear-gradient(135deg, var(--gold), #F5C842); color: white; font-family: 'Fredoka One', cursive; font-size: 30px; padding: 10px 28px; border-radius: 50px; margin-bottom: 18px; }
+.play-again-btn { background: linear-gradient(135deg, var(--sky), var(--purple)); border: none; border-radius: 14px; padding: 14px 30px; color: white; font-family: 'Fredoka One', cursive; font-size: 18px; cursor: pointer; transition: transform 0.2s; }
+.play-again-btn:hover { transform: scale(1.05); }
+
+/* PUZZLE */
+.puzzle-intro { background: linear-gradient(135deg, #5BAD6F, #2E7D32); border-radius: 20px; padding: 18px; color: white; text-align: center; margin-bottom: 16px; }
+.puzzle-intro h2 { font-family: 'Fredoka One', cursive; font-size: 22px; margin-bottom: 6px; }
+.puzzle-intro p { font-size: 12px; opacity: 0.9; }
+.puzzle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+.puzzle-piece { aspect-ratio: 1; border-radius: 14px; border: 3px solid #E0D8C8; display: flex; align-items: center; justify-content: center; font-size: 32px; cursor: pointer; transition: all 0.2s; background: white; position: relative; }
+.puzzle-piece.revealed { border-color: var(--green); background: #E8F5E9; }
+.puzzle-piece:not(.revealed):hover { background: #FFF3DC; border-color: var(--gold); transform: scale(1.05); }
+.piece-emoji { opacity: 0; transition: opacity 0.3s; font-size: 30px; }
+.piece-question { font-size: 20px; font-weight: 800; color: var(--purple); position: absolute; }
+.puzzle-piece.revealed .piece-question { display: none; }
+.puzzle-piece.revealed .piece-emoji { opacity: 1; }
+.puzzle-question { background: white; border-radius: 16px; padding: 18px; border: 2px solid #F0E8D0; text-align: center; margin-bottom: 12px; }
+.puzzle-question h3 { font-family: 'Fredoka One', cursive; font-size: 17px; color: var(--dark); margin-bottom: 14px; line-height: 1.4; }
+.puzzle-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.puzzle-answer { background: #F8F0E0; border: 2px solid #E0D8C8; border-radius: 12px; padding: 12px 10px; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--dark); transition: all 0.2s; font-family: 'Nunito', sans-serif; }
+.puzzle-answer:hover { border-color: var(--green); background: #E8F5E9; }
+.puzzle-answer.correct { background: #E8F5E9; border-color: var(--green); color: #2E7D32; }
+.puzzle-answer.wrong { background: #FFEBEE; border-color: var(--red); color: #C62828; }
+.puzzle-complete { text-align: center; padding: 24px; display: none; }
+.puzzle-complete.visible { display: block; }
+.puzzle-complete .big-win { font-size: 72px; display: block; margin-bottom: 12px; }
+.puzzle-complete h2 { font-family: 'Fredoka One', cursive; font-size: 26px; color: var(--green); }
+
+/* PRAYER */
+.prayer-card { background: white; border-radius: 18px; padding: 18px; margin-bottom: 12px; border: 2px solid #F0E8D0; cursor: pointer; transition: all 0.2s; }
+.prayer-card:hover { border-color: var(--purple); transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+.prayer-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.prayer-icon { font-size: 34px; }
+.prayer-title { font-family: 'Fredoka One', cursive; font-size: 17px; color: var(--dark); }
+.prayer-text { font-size: 13px; color: #555; line-height: 1.9; font-style: italic; }
+.prayer-verse { margin-top: 10px; background: #F5F0FF; border-radius: 10px; padding: 8px 14px; font-size: 11px; color: var(--purple); font-weight: 700; }
+
+/* FEEDBACK */
+.feedback-banner { border-radius: 14px; padding: 12px 16px; font-size: 14px; font-weight: 700; text-align: center; margin-bottom: 12px; display: none; animation: popIn 0.3s ease; }
+.feedback-banner.correct { background: #E8F5E9; color: #2E7D32; display: block; }
+.feedback-banner.wrong { background: #FFEBEE; color: #C62828; display: block; }
+@keyframes popIn { 0%{transform:scale(0.8);opacity:0} 100%{transform:scale(1);opacity:1} }
+.next-btn { width: 100%; background: linear-gradient(135deg, var(--sky), var(--purple)); border: none; border-radius: 14px; padding: 15px; color: white; font-family: 'Fredoka One', cursive; font-size: 18px; cursor: pointer; transition: transform 0.2s; display: none; margin-top: 8px; }
+.next-btn.visible { display: block; }
+.next-btn:hover { transform: scale(1.02); }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="header">
+    <div class="header-title">✝ Niños Cristianos ✝</div>
+    <div class="header-subtitle">by Mitchael Arpoulet</div>
+    <div class="stars-row">
+      <span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn active" onclick="showScreen('home')"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></button>
+    <button class="nav-btn" onclick="showScreen('stories')"><span class="nav-icon">📖</span><span class="nav-label">Historias</span></button>
+    <button class="nav-btn" onclick="showScreen('quiz')"><span class="nav-icon">🎯</span><span class="nav-label">Quiz</span></button>
+    <button class="nav-btn" onclick="showScreen('puzzle')"><span class="nav-icon">🧩</span><span class="nav-label">Puzzle</span></button>
+    <button class="nav-btn" onclick="showScreen('oracion')"><span class="nav-icon">🙏</span><span class="nav-label">Oración</span></button>
+  </div>
+
+  <!-- HOME -->
+  <div id="screen-home" class="screen active">
+    <div class="welcome-card">
+      <h2>¡Bienvenido, pequeño creyente! 🌟</h2>
+      <p>Aprende los valores de Jesús con juegos, historias y mucha diversión</p>
+    </div>
+    <div class="section-title">💛 Valores Cristianos</div>
+    <div class="value-grid">
+      <div class="value-card vc-amor" onclick="showScreen('stories')"><span class="emoji">❤️</span><div class="label">Amor</div><div class="desc">Ama a todos como Jesús</div></div>
+      <div class="value-card vc-fe" onclick="showScreen('quiz')"><span class="emoji">✨</span><div class="label">Fe</div><div class="desc">Confía en Dios siempre</div></div>
+      <div class="value-card vc-paz" onclick="showScreen('puzzle')"><span class="emoji">🕊️</span><div class="label">Paz</div><div class="desc">Sé un pacificador</div></div>
+      <div class="value-card vc-bondad" onclick="showScreen('oracion')"><span class="emoji">🌸</span><div class="label">Bondad</div><div class="desc">Sé bueno con todos</div></div>
+    </div>
+    <div class="streak-bar">
+      <span class="streak-emoji">🔥</span>
+      <span class="streak-text">¡Sigue aprendiendo cada día!</span>
+      <span class="streak-count" id="streak-num">0 pts</span>
+    </div>
+  </div>
+
+  <!-- STORIES -->
+  <div id="screen-stories" class="screen">
+    <div id="story-list">
+      <div class="section-title">📖 Historias de la Biblia</div>
+      <div class="story-card" onclick="showStory(0)"><span class="story-emoji">⛵</span><div class="story-info"><h3>El Arca de Noé</h3><p>Dios eligió a Noé para salvar a los animales del diluvio</p><span class="story-badge">Obediencia · Fe</span></div></div>
+      <div class="story-card" onclick="showStory(1)"><span class="story-emoji">⭐</span><div class="story-info"><h3>El Nacimiento de Jesús</h3><p>La historia más bella: Dios envió a su hijo al mundo</p><span class="story-badge">Amor · Esperanza</span></div></div>
+      <div class="story-card" onclick="showStory(2)"><span class="story-emoji">🐑</span><div class="story-info"><h3>La Oveja Perdida</h3><p>El pastor que dejó todo para buscar a su ovejita</p><span class="story-badge">Amor · Perdón</span></div></div>
+      <div class="story-card" onclick="showStory(3)"><span class="story-emoji">🍞</span><div class="story-info"><h3>Los 5 Panes y 2 Peces</h3><p>Jesús alimentó a miles con muy poquita comida</p><span class="story-badge">Gratitud · Fe</span></div></div>
+      <div class="story-card" onclick="showStory(4)"><span class="story-emoji">🌈</span><div class="story-info"><h3>David y Goliat</h3><p>Un niño valiente derrotó a un gigante con fe en Dios</p><span class="story-badge">Valentía · Fe</span></div></div>
+    </div>
+    <div id="story-detail" class="story-detail">
+      <button class="back-btn" onclick="closeStory()">← Volver a historias</button>
+      <div id="story-content"></div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="screen-quiz" class="screen">
+    <div class="section-title">🎯 Quiz Bíblico</div>
+    <div id="quiz-area">
+      <div class="quiz-progress"><div class="quiz-progress-bar" id="quiz-bar" style="width:0%"></div></div>
+      <div id="feedback" class="feedback-banner"></div>
+      <div class="quiz-question-card"><span class="quiz-emoji" id="q-emoji"></span><div class="quiz-question" id="q-text"></div></div>
+      <div class="quiz-options" id="q-options"></div>
+      <button class="next-btn" id="next-btn" onclick="nextQuestion()">Siguiente ➡️</button>
+    </div>
+    <div class="quiz-result" id="quiz-result">
+      <span class="result-emoji" id="result-emoji"></span>
+      <h2 id="result-title"></h2>
+      <div class="score-badge" id="result-score"></div>
+      <p id="result-msg"></p>
+      <button class="play-again-btn" onclick="startQuiz()">¡Jugar de nuevo! 🎮</button>
+    </div>
+  </div>
+
+  <!-- PUZZLE -->
+  <div id="screen-puzzle" class="screen">
+    <div class="puzzle-intro"><h2>🧩 Puzzle Bíblico</h2><p>Responde preguntas para revelar la imagen secreta</p></div>
+    <div id="puzzle-area">
+      <div class="puzzle-grid" id="puzzle-grid"></div>
+      <div class="puzzle-question" id="puzzle-q-area"><h3 id="puzzle-q-text"></h3><div class="puzzle-answers" id="puzzle-answers"></div></div>
+      <div id="puzzle-feedback" class="feedback-banner"></div>
+    </div>
+    <div class="puzzle-complete" id="puzzle-complete">
+      <span class="big-win">🎉</span>
+      <h2>¡Puzzle Completo!</h2>
+      <p style="color:#888;font-size:14px;margin-top:8px">¡Eres un campeón bíblico!</p>
+      <button class="play-again-btn" style="margin-top:18px" onclick="startPuzzle()">¡Otro puzzle! 🧩</button>
+    </div>
+  </div>
+
+  <!-- ORACION -->
+  <div id="screen-oracion" class="screen">
+    <div class="section-title">🙏 Oraciones y Versículos</div>
+    <div class="prayer-card"><div class="prayer-card-header"><span class="prayer-icon">🌟</span><div class="prayer-title">Oración de la Mañana</div></div><div class="prayer-text">"Señor Jesús, gracias por este nuevo día. Ayúdame a ser bueno, amable y a compartir tu amor con todos. Guíame en todo lo que haga hoy. Amén."</div><div class="prayer-verse">📜 Salmos 118:24 — "Este es el día que hizo el Señor"</div></div>
+    <div class="prayer-card"><div class="prayer-card-header"><span class="prayer-icon">🌙</span><div class="prayer-title">Oración de la Noche</div></div><div class="prayer-text">"Gracias Dios por protegerme hoy. Perdona mis errores y cuida a mi familia. Que mañana pueda ser mejor persona. Amén."</div><div class="prayer-verse">📜 Salmos 4:8 — "En paz me acostaré y dormiré"</div></div>
+    <div class="prayer-card"><div class="prayer-card-header"><span class="prayer-icon">🍽️</span><div class="prayer-title">Oración antes de Comer</div></div><div class="prayer-text">"Bendice, Señor, este alimento que vamos a tomar y a quienes lo prepararon con amor. Amén."</div><div class="prayer-verse">📜 1 Timoteo 4:4 — "Todo lo que Dios creó es bueno"</div></div>
+    <div class="prayer-card"><div class="prayer-card-header"><span class="prayer-icon">💛</span><div class="prayer-title">Versículo Favorito para Niños</div></div><div class="prayer-text">"Dejen que los niños vengan a mí, y no se lo impidan, porque de los que son como ellos es el reino de los cielos." — Jesús</div><div class="prayer-verse">📜 Mateo 19:14</div></div>
+  </div>
+</div>
+
+<script>
+var points = 0;
+const stories = [
+  { emoji:'⛵', title:'El Arca de Noé', text:'Hace mucho tiempo, Dios vio que las personas habían olvidado ser buenas. Pero encontró a un hombre llamado Noé, que era honesto y amable con todos.\n\nDios le habló a Noé: "Construye un arca muy grande. Lleva contigo a tu familia y a dos animales de cada especie."\n\nNoé obedeció aunque sus vecinos se reían de él. Trabajó durante muchos años construyendo el arca. Cuando estuvo lista, llovió durante 40 días y 40 noches. Pero Noé, su familia y los animales estaban seguros dentro del arca.\n\nCuando paró la lluvia, una paloma trajo una rama de olivo. Dios puso un arco iris en el cielo como promesa de amor eterno.', moral:'Cuando obedecemos a Dios y hacemos lo correcto, Él siempre cuida de nosotros. El arco iris nos recuerda que Dios cumple sus promesas.' },
+  { emoji:'⭐', title:'El Nacimiento de Jesús', text:'En un pueblo llamado Belén, una noche muy especial, María y José buscaban donde descansar. Todos los lugares estaban llenos, pero un posadero les ofreció su establo.\n\nEsa noche nació el niño Jesús, el hijo de Dios. María lo envolvió en pañales y lo acostó en un pesebre con heno.\n\nEn los campos cercanos, unos pastores cuidaban sus ovejas cuando un ángel brillante apareció: "¡No tengan miedo! Les traigo la mejor noticia: ha nacido el Salvador en Belén!"\n\nUna estrella brillante guió a los Reyes Magos desde tierras lejanas trayendo oro, incienso y mirra. Todos vinieron a adorar al niño Jesús.', moral:'Jesús nació para traer amor y esperanza al mundo. Él nos enseña que cada persona es un regalo de Dios.' },
+  { emoji:'🐑', title:'La Oveja Perdida', text:'Jesús contó esta historia para enseñarnos algo muy importante:\n\nHabía un pastor que tenía 100 ovejas. Un día, al contar, encontró que faltaba una. Aunque ya era de noche y estaba cansado, el pastor dejó las 99 ovejas seguras y salió a buscar a la que estaba perdida.\n\nBuscó por los cerros, los valles y los ríos. Finalmente encontró a la ovejita asustada y herida. El pastor la cargó en sus hombros con mucho cuidado y la llevó a casa.\n\nAl llegar, llamó a sus vecinos: "¡Vengan a celebrar! ¡Encontré a mi oveja perdida!"', moral:'Así como ese pastor amaba tanto a su oveja, Dios nos ama a cada uno de nosotros. Nunca nos abandona, siempre nos busca cuando nos alejamos de Él.' },
+  { emoji:'🍞', title:'Los 5 Panes y 2 Peces', text:'Un día, más de cinco mil personas habían venido a escuchar a Jesús. Era tarde y todos tenían hambre, pero no había comida en ese lugar lejano.\n\nUn niño pequeño se acercó a los discípulos con lo que tenía: 5 panes pequeños y 2 peces. "Es todo lo que tengo, pero quiero compartirlo."\n\nJesús tomó esos alimentos, miró al cielo, dio gracias a Dios y comenzó a repartir. ¡Sucedió un milagro! La comida alcanzó para todos y sobró. Recogieron 12 canastas llenas de pedazos sobrantes.\n\n¡Cinco mil personas comieron gracias a la generosidad de un niño!', moral:'No importa cuán pequeño seas ni cuánto tengas. Cuando damos con amor y confiamos en Dios, Él puede hacer grandes cosas con nuestros pequeños actos de bondad.' },
+  { emoji:'🌈', title:'David y Goliat', text:'El ejército de Israel tenía un problema enorme: el gigante Goliat. Era tan grande y aterrador que todos los soldados temblaban de miedo.\n\nEntonces llegó David, un niño pastor que cuidaba ovejas. No era soldado ni guerrero, pero tenía algo poderoso: fe en Dios.\n\n"Yo pelearé contra ese gigante," dijo David. Todos se rieron de él. Pero David no tenía miedo porque sabía que Dios estaba con él.\n\nDavid tomó su honda y cinco piedras del río. Cuando Goliat se acercó burlándose, David oró y lanzó una piedra con toda su fe. La piedra dio en la frente del gigante y este cayó al suelo.\n\nDavid ganó, no por su fuerza, sino por su fe.', moral:'Con Dios a nuestro lado, podemos enfrentar cualquier problema, por más grande que parezca. La fe es más poderosa que cualquier gigante.' }
+];
+const questions = [
+  { emoji:'⛵', q:'¿Cuántos días llovió en tiempos de Noé?', opts:['20 días','40 días','100 días','10 días'], ans:1 },
+  { emoji:'🌈', q:'¿Qué puso Dios en el cielo como promesa para Noé?', opts:['Una estrella','Un arco iris','Una nube','Un sol'], ans:1 },
+  { emoji:'⭐', q:'¿Dónde nació Jesús?', opts:['Jerusalén','Nazaret','Belén','Egipto'], ans:2 },
+  { emoji:'🐑', q:'¿Cuántas ovejas tenía el pastor de la parábola?', opts:['10','50','100','200'], ans:2 },
+  { emoji:'🍞', q:'¿Cuántos panes tenía el niño que compartió su comida?', opts:['2','5','7','10'], ans:1 },
+  { emoji:'🌟', q:'¿Con qué derrotó David al gigante Goliat?', opts:['Una espada','Una flecha','Una honda y piedra','Sus puños'], ans:2 },
+  { emoji:'❤️', q:'¿Qué mandamiento dice Jesús es el más importante?', opts:['No mentir','Amar a Dios y al prójimo','Ir a la iglesia','Estudiar la Biblia'], ans:1 },
+  { emoji:'🕊️', q:'¿Qué animal trajo la rama de olivo a Noé?', opts:['Un cuervo','Un gorrión','Una paloma','Un águila'], ans:2 },
+];
+const puzzleData = [
+  { emoji:'⭐', q:'¿Cómo se llamó el niño que nació en el pesebre?', opts:['Juan','Pedro','Jesús','Pablo'], ans:2 },
+  { emoji:'🌈', q:'¿Qué significa el arco iris en la Biblia?', opts:['Lluvia','Promesa de Dios','Colores bonitos','Fin del mundo'], ans:1 },
+  { emoji:'🕊️', q:'¿Qué animal simboliza la paz?', opts:['El águila','La paloma','El cordero','La estrella'], ans:1 },
+  { emoji:'❤️', q:'¿Qué sentía el pastor cuando encontró su oveja?', opts:['Tristeza','Enojo','Alegría','Miedo'], ans:2 },
+  { emoji:'🍞', q:'¿Cuántas canastas sobraron del milagro de los panes?', opts:['5','12','7','3'], ans:1 },
+  { emoji:'🌟', q:'¿Quién guió a los Reyes Magos hasta Jesús?', opts:['Un ángel','Una estrella','Un pastor','Un sueño'], ans:1 },
+  { emoji:'💛', q:'¿Qué valor demostró David al enfrentar a Goliat?', opts:['Enojo','Orgullo','Valentía y fe','Fuerza'], ans:2 },
+  { emoji:'🙏', q:'¿Cómo habla Dios a nuestros corazones?', opts:['Con truenos','Con amor y paz','Con miedo','Con gritos'], ans:1 },
+  { emoji:'🌸', q:'¿Qué nos enseña compartir con los demás?', opts:['Que somos pobres','Bondad y amor','Que perdemos cosas','Nada'], ans:1 },
+];
+var currentQ=0, score=0, puzzlePieces=[], currentPuzzleQ=0, revealedPieces=0;
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+  const map={home:0,stories:1,quiz:2,puzzle:3,oracion:4};
+  document.querySelectorAll('.nav-btn')[map[id]].classList.add('active');
+  if(id==='quiz') startQuiz();
+  if(id==='puzzle') startPuzzle();
+}
+function showStory(idx) {
+  document.getElementById('story-list').style.display='none';
+  document.getElementById('story-detail').classList.add('visible');
+  const s=stories[idx];
+  document.getElementById('story-content').innerHTML=`
+    <div class="story-detail-header"><span class="big-emoji">${s.emoji}</span><h2>${s.title}</h2></div>
+    <div class="story-text">${s.text.replace(/\n/g,'<br><br>')}</div>
+    <div class="story-moral"><div class="moral-title">💡 Moraleja y Valor</div><p>${s.moral}</p></div>`;
+  addPoints(10);
+}
+function closeStory() {
+  document.getElementById('story-list').style.display='block';
+  document.getElementById('story-detail').classList.remove('visible');
+}
+function startQuiz() {
+  currentQ=0; score=0;
+  document.getElementById('quiz-result').classList.remove('visible');
+  document.getElementById('quiz-area').style.display='block';
+  document.getElementById('feedback').className='feedback-banner';
+  document.getElementById('next-btn').className='next-btn';
+  renderQuestion();
+}
+function renderQuestion() {
+  const q=questions[currentQ];
+  document.getElementById('quiz-bar').style.width=((currentQ/questions.length)*100)+'%';
+  document.getElementById('q-emoji').textContent=q.emoji;
+  document.getElementById('q-text').textContent=q.q;
+  const opts=document.getElementById('q-options');
+  opts.innerHTML='';
+  q.opts.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='quiz-option'; btn.textContent=opt;
+    btn.onclick=()=>selectAnswer(i); opts.appendChild(btn);
+  });
+  document.getElementById('feedback').className='feedback-banner';
+  document.getElementById('next-btn').className='next-btn';
+}
+function selectAnswer(idx) {
+  const q=questions[currentQ];
+  const opts=document.querySelectorAll('.quiz-option');
+  opts.forEach(o=>o.onclick=null);
+  const fb=document.getElementById('feedback');
+  if(idx===q.ans){opts[idx].classList.add('correct');fb.textContent='✅ ¡Correcto! ¡Eres muy inteligente!';fb.className='feedback-banner correct';score++;addPoints(20);}
+  else{opts[idx].classList.add('wrong');opts[q.ans].classList.add('correct');fb.textContent='❌ Era: '+q.opts[q.ans]+'. ¡Sigue intentando!';fb.className='feedback-banner wrong';}
+  document.getElementById('next-btn').className='next-btn visible';
+}
+function nextQuestion() {
+  currentQ++;
+  if(currentQ>=questions.length) showQuizResult(); else renderQuestion();
+}
+function showQuizResult() {
+  document.getElementById('quiz-area').style.display='none';
+  document.getElementById('quiz-result').classList.add('visible');
+  const pct=Math.round((score/questions.length)*100);
+  document.getElementById('result-score').textContent=score+' / '+questions.length;
+  if(pct>=80){document.getElementById('result-emoji').textContent='🏆';document.getElementById('result-title').textContent='¡Campeón Bíblico!';document.getElementById('result-msg').textContent='¡Dios está muy orgulloso de ti!';}
+  else if(pct>=50){document.getElementById('result-emoji').textContent='⭐';document.getElementById('result-title').textContent='¡Muy bien!';document.getElementById('result-msg').textContent='Sigue leyendo la Biblia y mejorarás';}
+  else{document.getElementById('result-emoji').textContent='📖';document.getElementById('result-title').textContent='¡Sigue aprendiendo!';document.getElementById('result-msg').textContent='Lee las historias y vuelve a intentarlo';}
+}
+function startPuzzle() {
+  revealedPieces=0; currentPuzzleQ=0; puzzlePieces=Array(9).fill(false);
+  document.getElementById('puzzle-complete').classList.remove('visible');
+  document.getElementById('puzzle-area').style.display='block';
+  const grid=document.getElementById('puzzle-grid'); grid.innerHTML='';
+  for(let i=0;i<9;i++){
+    const p=document.createElement('div'); p.className='puzzle-piece'; p.id='piece-'+i;
+    p.innerHTML='<span class="piece-question">?</span><span class="piece-emoji"></span>'; grid.appendChild(p);
+  }
+  renderPuzzleQuestion();
+}
+function renderPuzzleQuestion() {
+  if(currentPuzzleQ>=puzzleData.length||revealedPieces>=9){
+    document.getElementById('puzzle-area').style.display='none';
+    document.getElementById('puzzle-complete').classList.add('visible'); return;
+  }
+  const q=puzzleData[currentPuzzleQ];
+  document.getElementById('puzzle-q-text').textContent=q.q;
+  const ans=document.getElementById('puzzle-answers'); ans.innerHTML='';
+  q.opts.forEach((opt,i)=>{
+    const btn=document.createElement('button'); btn.className='puzzle-answer'; btn.textContent=opt;
+    btn.onclick=()=>selectPuzzleAnswer(i); ans.appendChild(btn);
+  });
+  document.getElementById('puzzle-feedback').className='feedback-banner';
+}
+function selectPuzzleAnswer(idx) {
+  const q=puzzleData[currentPuzzleQ];
+  const opts=document.querySelectorAll('.puzzle-answer');
+  opts.forEach(o=>o.onclick=null);
+  const fb=document.getElementById('puzzle-feedback');
+  if(idx===q.ans){
+    opts[idx].classList.add('correct');
+    fb.textContent='✅ ¡Correcto! Se revela una pieza del puzzle';
+    fb.className='feedback-banner correct';
+    const piece=document.getElementById('piece-'+revealedPieces);
+    piece.querySelector('.piece-question').style.display='none';
+    piece.querySelector('.piece-emoji').textContent=q.emoji;
+    piece.querySelector('.piece-emoji').style.opacity='1';
+    piece.classList.add('revealed'); revealedPieces++; addPoints(25);
+  } else {
+    opts[idx].classList.add('wrong'); opts[q.ans].classList.add('correct');
+    fb.textContent='❌ Era: '+q.opts[q.ans]; fb.className='feedback-banner wrong';
+  }
+  currentPuzzleQ++;
+  setTimeout(()=>{ renderPuzzleQuestion(); }, 1500);
+}
+function addPoints(n){ points+=n; document.getElementById('streak-num').textContent=points+' pts'; }
+startQuiz();
+</script>
+</body>
+</html>
